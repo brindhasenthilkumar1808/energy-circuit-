@@ -16,6 +16,7 @@ const game = {
   distance: 0,
   segment: 1,
   score: 0,
+  raceTime: 0,
   energy: 0,
   pickupReward: 0,
   pickupFlash: 0,
@@ -71,6 +72,7 @@ window.addEventListener("keydown", (event) => {
     game.distance = 0;
     game.segment = 1;
     game.speed = 245;
+    game.raceTime = 0;
     game.player.x = 480;
   } else if (event.key === "Enter" && game.state === "level2-ready") {
     game.state = "racing";
@@ -86,6 +88,7 @@ window.addEventListener("blur", () => pressedKeys.clear());
 function update(deltaTime) {
   if (game.state !== "racing") return;
   game.elapsed += deltaTime;
+  game.raceTime += deltaTime;
 
   const left = pressedKeys.has("ArrowLeft") || pressedKeys.has("a") || pressedKeys.has("A");
   const right = pressedKeys.has("ArrowRight") || pressedKeys.has("d") || pressedKeys.has("D");
@@ -310,6 +313,16 @@ function render() {
   drawTargetProgress();
   drawEnergyHUD();
   drawScoreHUD();
+  drawRaceTimer();
+}
+
+function drawRaceTimer() {
+  const minutes = Math.floor(game.raceTime / 60).toString().padStart(2, "0");
+  const seconds = (game.raceTime % 60).toFixed(1).padStart(4, "0");
+  context.textAlign = "left";
+  context.fillStyle = "#a9c5d7";
+  context.font = "600 14px Segoe UI, sans-serif";
+  context.fillText(`TIME  ${minutes}:${seconds}`, 26, 132);
 }
 
 function drawScoreHUD() {
