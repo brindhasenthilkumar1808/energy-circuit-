@@ -28,4 +28,5 @@
 | 24 | Dual Targets | Node syntax + diff check and both target-render pixel tests passed | `ef562e9` | Verified on `origin/main` |
 | 25 | Target Validation | Node syntax + diff check and both one-time target validation tests passed | `ec5b96d` | Verified on `origin/main` |
 | 26 | Dynamic Hazards | Node syntax + diff check and browser hazard-motion test passed | `59d8521` | Verified on `origin/main` |
-| 27 | Advanced Collision | Node syntax + diff check and one-time dynamic hazard penalty passed | Pending | Pending |
+| 27 | Advanced Collision | Node syntax + diff check and one-time dynamic hazard penalty passed | `50cd23c` | Verified on `origin/main` |
+| 28 | Precision Energy Collection | Node syntax + diff check and near-miss/precision pickup tests passed | Pending | Pending |

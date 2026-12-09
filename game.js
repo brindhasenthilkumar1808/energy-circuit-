@@ -138,7 +138,13 @@ function update(deltaTime) {
 function updatePickups(deltaTime) {
   for (const pickup of game.pickups) {
     pickup.y += game.speed * deltaTime;
-    const pickupBounds = { x: pickup.x - 12, y: pickup.y - 12, width: 24, height: 24 };
+    const pickupSize = game.level === 2 ? 14 : 24;
+    const pickupBounds = {
+      x: pickup.x - pickupSize / 2,
+      y: pickup.y - pickupSize / 2,
+      width: pickupSize,
+      height: pickupSize
+    };
     if (pickup.active && rectanglesOverlap(getPlayerBounds(), pickupBounds)) {
       game.energy = Math.min(100, game.energy + 25);
       pickup.active = false;
@@ -506,11 +512,12 @@ function drawPickups() {
     context.shadowColor = "#54f5d2";
     context.shadowBlur = 18;
     context.fillStyle = "#54f5d2";
+    const size = game.level === 2 ? 9 : 11;
     context.beginPath();
-    context.moveTo(0, -13);
-    context.lineTo(11, 0);
-    context.lineTo(0, 13);
-    context.lineTo(-11, 0);
+    context.moveTo(0, -size - 2);
+    context.lineTo(size, 0);
+    context.lineTo(0, size + 2);
+    context.lineTo(-size, 0);
     context.closePath();
     context.fill();
     context.restore();
