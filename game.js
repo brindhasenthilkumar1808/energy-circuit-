@@ -5,6 +5,29 @@ const context = canvas.getContext("2d");
 const LEVEL_ONE_DISTANCE = 1200;
 const LEVEL_ONE_SPLIT = LEVEL_ONE_DISTANCE / 2;
 const LEVEL_TWO_DISTANCE = 1800;
+let audioContext = null;
+
+function initAudio() {
+  if (!audioContext) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) audioContext = new AudioContextClass();
+  }
+  if (audioContext && audioContext.state === "suspended") audioContext.resume();
+}
+
+function playTone(frequency, duration, type = "square", volume = 0.04) {
+  if (!audioContext) return;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.frequency.value = frequency;
+  oscillator.type = type;
+  gain.gain.setValueAtTime(volume, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + duration);
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + duration);
+}
 
 const game = {
   lastFrame: 0,
@@ -62,6 +85,7 @@ const controlKeys = new Set([
 ]);
 
 window.addEventListener("keydown", (event) => {
+  initAudio();
   if (controlKeys.has(event.key)) event.preventDefault();
   pressedKeys.add(event.key);
   if (event.key === "p" || event.key === "P" || event.key === "Escape") {
@@ -147,6 +171,7 @@ function update(deltaTime) {
   game.boostCooldown = Math.max(0, game.boostCooldown - deltaTime);
   const boostRequested = pressedKeys.has(" ");
   game.boosting = boostRequested && game.energy > 0 && game.boostCooldown === 0;
+  if (game.boosting && !game.boostWasActive) playTone(180, 0.25, "sawtooth", 0.035);
   if (game.boostWasActive && !game.boosting) game.boostCooldown = 1.4;
   game.boostWasActive = game.boosting;
   game.player.steering = Number(right) - Number(left);
@@ -210,6 +235,7 @@ function updatePickups(deltaTime) {
       game.pickupReward = game.level === 2 ? 40 : 25;
       game.energy = Math.min(100, game.energy + game.pickupReward);
       game.score += game.level === 2 ? 200 : 100;
+      playTone(620, 0.12, "sine", 0.06);
       game.pickupFlash = 0.9;
       pickup.active = false;
     }
@@ -292,6 +318,7 @@ function resolveHazardCollisions() {
 
 function applyImpact(energyLoss, speedLoss) {
   game.crashes += 1;
+  playTone(110, 0.18, "sawtooth", 0.07);
   if (game.crashes >= 6) game.state = "lost";
   game.score = Math.max(0, game.score - 100);
   game.energy = Math.max(0, game.energy - energyLoss);
