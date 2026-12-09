@@ -31,4 +31,5 @@
 | 27 | Advanced Collision | Node syntax + diff check and one-time dynamic hazard penalty passed | `50cd23c` | Verified on `origin/main` |
 | 28 | Precision Energy Collection | Node syntax + diff check and near-miss/precision pickup tests passed | `8a2a0e8` | Verified on `origin/main` |
 | 29 | Risk and Reward | Node syntax + diff check and Level 2 40-energy risk reward test passed | `e470d82` | Verified on `origin/main` |
-| 30 | Complete Level 2 | Node syntax + diff check and two-condition finish-gate test passed | Pending | Pending |
+| 30 | Complete Level 2 | Node syntax + diff check and two-condition finish-gate test passed | `1bbd116` | Verified on `origin/main` |
+| 31 | Score System | Node syntax + diff check and pickup/target score award tests passed | Pending | Pending |

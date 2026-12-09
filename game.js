@@ -15,6 +15,7 @@ const game = {
   speed: 180,
   distance: 0,
   segment: 1,
+  score: 0,
   energy: 0,
   pickupReward: 0,
   pickupFlash: 0,
@@ -118,6 +119,7 @@ function update(deltaTime) {
   game.player.invulnerability = Math.max(0, game.player.invulnerability - deltaTime);
   game.pickupFlash = Math.max(0, game.pickupFlash - deltaTime);
   game.distance += game.speed * deltaTime;
+  game.score += game.speed * deltaTime * 0.1;
   if (game.level === 1) {
     if (game.distance >= LEVEL_ONE_SPLIT) game.segment = 2;
     if (game.distance >= LEVEL_ONE_DISTANCE) game.state = "level1-complete";
@@ -154,6 +156,7 @@ function updatePickups(deltaTime) {
     if (pickup.active && rectanglesOverlap(getPlayerBounds(), pickupBounds)) {
       game.pickupReward = game.level === 2 ? 40 : 25;
       game.energy = Math.min(100, game.energy + game.pickupReward);
+      game.score += game.level === 2 ? 200 : 100;
       game.pickupFlash = 0.9;
       pickup.active = false;
     }
@@ -184,6 +187,7 @@ function updateTargets(deltaTime) {
     if (target.active && rectanglesOverlap(getPlayerBounds(), targetBounds)) {
       target.active = false;
       game.targetsCollected += 1;
+      game.score += 500;
       game.targetsValidated = game.targetsCollected === game.targets.length;
     }
 
@@ -235,6 +239,7 @@ function resolveHazardCollisions() {
 
 function applyImpact(energyLoss, speedLoss) {
   game.crashes += 1;
+  game.score = Math.max(0, game.score - 100);
   game.energy = Math.max(0, game.energy - energyLoss);
   game.speed = Math.max(70, game.speed - speedLoss);
   game.player.invulnerability = 1.1;
@@ -304,6 +309,14 @@ function render() {
   drawLevelProgress();
   drawTargetProgress();
   drawEnergyHUD();
+  drawScoreHUD();
+}
+
+function drawScoreHUD() {
+  context.textAlign = "left";
+  context.fillStyle = "#eaf5ff";
+  context.font = "700 14px Segoe UI, sans-serif";
+  context.fillText(`SCORE  ${Math.floor(game.score).toString().padStart(6, "0")}`, 26, 108);
 }
 
 function drawPickupReward() {
