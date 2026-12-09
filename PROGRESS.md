@@ -8,4 +8,5 @@
 | 04 | Player Sprite | Node syntax + diff check and browser render passed | `3e90259` | Verified on `origin/main` |
 | 05 | Player Controls | Node syntax + diff check and browser steering input passed | `c13bf35` | Verified on `origin/main` |
 | 06 | Racing Physics | Node syntax + diff check and browser driving input passed | `a56fd6c` | Verified on `origin/main` |
-| 07 | Single-Screen Layout | Node syntax + diff check and 400x500 viewport fit passed | Pending | Pending |
+| 07 | Single-Screen Layout | Node syntax + diff check and 400x500 viewport fit passed | `0d5b6fe` | Verified on `origin/main` |
+| 08 | Sprite Animation | Node syntax + diff check and browser render passed | Pending | Pending |

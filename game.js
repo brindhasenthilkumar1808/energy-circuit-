@@ -9,7 +9,7 @@ const game = {
   running: true,
   trackOffset: 0,
   speed: 180,
-  player: { x: 480, y: 465, steering: 0, lateralSpeed: 0 }
+  player: { x: 480, y: 465, steering: 0, lateralSpeed: 0, wheelRotation: 0 }
 };
 
 const pressedKeys = new Set();
@@ -48,6 +48,7 @@ function update(deltaTime) {
   const longitudinalAcceleration = throttle ? 145 : brake ? -260 : -48;
   game.speed = Math.max(0, Math.min(420, game.speed + longitudinalAcceleration * deltaTime));
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
+  game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
 }
 
 function render() {
@@ -85,11 +86,10 @@ function drawPlayer() {
   context.save();
   context.translate(x, y);
 
-  context.fillStyle = "#080d16";
-  context.fillRect(-25, -28, 8, 20);
-  context.fillRect(17, -28, 8, 20);
-  context.fillRect(-25, 12, 8, 20);
-  context.fillRect(17, 12, 8, 20);
+  drawWheel(-21, -19);
+  drawWheel(21, -19);
+  drawWheel(-21, 19);
+  drawWheel(21, 19);
 
   context.fillStyle = "#42f0cf";
   context.beginPath();
@@ -116,6 +116,17 @@ function drawPlayer() {
   context.fillStyle = "#d8fff8";
   context.fillRect(-15, 23, 7, 4);
   context.fillRect(8, 23, 7, 4);
+  context.restore();
+}
+
+function drawWheel(x, y) {
+  context.save();
+  context.translate(x, y);
+  context.rotate(game.player.wheelRotation);
+  context.fillStyle = "#080d16";
+  context.fillRect(-5, -10, 10, 20);
+  context.fillStyle = "#7b93a8";
+  context.fillRect(-3, -6, 6, 12);
   context.restore();
 }
 
