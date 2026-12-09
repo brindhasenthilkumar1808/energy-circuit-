@@ -314,6 +314,22 @@ function render() {
   drawEnergyHUD();
   drawScoreHUD();
   drawRaceTimer();
+  drawSpeedHUD();
+}
+
+function drawSpeedHUD() {
+  const speedKph = Math.round(game.speed * 0.72);
+  context.textAlign = "right";
+  context.fillStyle = "#54f5d2";
+  context.font = "800 24px Segoe UI, sans-serif";
+  context.fillText(`${speedKph}`, canvas.width - 26, canvas.height - 42);
+  context.fillStyle = "#a9c5d7";
+  context.font = "700 11px Segoe UI, sans-serif";
+  context.fillText("KM/H", canvas.width - 26, canvas.height - 24);
+  context.fillStyle = "#263747";
+  context.fillRect(canvas.width - 116, canvas.height - 18, 90, 5);
+  context.fillStyle = "#54f5d2";
+  context.fillRect(canvas.width - 116, canvas.height - 18, 90 * Math.min(1, game.speed / 420), 5);
 }
 
 function drawRaceTimer() {
