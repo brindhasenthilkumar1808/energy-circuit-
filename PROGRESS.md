@@ -44,4 +44,5 @@
 | 40 | Sound Effects | Node syntax + diff check and Web Audio tone hooks passed | `7de7891` | Verified on `origin/main` |
 | 41 | Background Music | Node syntax + diff check and racing-only music loop passed | `a32adcd` | Verified on `origin/main` |
 | 42 | Particle Effects | Node syntax + diff check and pickup/impact particle spawning passed | `f8ee16f` | Verified on `origin/main` |
-| 43 | Environment Polish | Node syntax + diff check and scrolling star-field passed | Pending | Pending |
+| 43 | Environment Polish | Node syntax + diff check and scrolling star-field passed | `711789a` | Verified on `origin/main` |
+| 44 | Responsive UI | Node syntax + diff check and pointer/touch canvas support passed | Pending | Pending |

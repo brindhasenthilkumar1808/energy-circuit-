@@ -148,6 +148,13 @@ window.addEventListener("keyup", (event) => {
 
 window.addEventListener("blur", () => pressedKeys.clear());
 
+canvas.addEventListener("pointermove", (event) => {
+  if (event.pointerType === "mouse" && event.buttons === 0) return;
+  const bounds = canvas.getBoundingClientRect();
+  const scaledX = (event.clientX - bounds.left) * canvas.width / bounds.width;
+  game.player.x = Math.max(145, Math.min(815, scaledX));
+});
+
 function resetRace() {
   game.level = 1;
   game.state = "ready";

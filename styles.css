@@ -42,3 +42,13 @@ canvas {
   border: 1px solid #26425b;
   background: #101a2b;
 }
+
+@media (hover: none), (pointer: coarse) {
+  body {
+    touch-action: none;
+  }
+
+  h1 {
+    margin-bottom: 6px;
+  }
+}
