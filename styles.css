@@ -11,21 +11,25 @@
 
 body {
   min-width: 320px;
-  min-height: 100vh;
+  width: 100%;
+  height: 100vh;
   margin: 0;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 12px;
+  overflow: hidden;
 }
 
 .game-shell {
-  width: min(100%, 960px);
+  width: min(100%, 960px, calc((100vh - 72px) * 1.6));
+  min-width: 0;
 }
 
 h1 {
   margin: 0 0 12px;
   color: #54f5d2;
   font-size: clamp(1.25rem, 3vw, 2rem);
+  line-height: 1.15;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -33,6 +37,7 @@ h1 {
 canvas {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   border: 1px solid #26425b;
   background: #101a2b;
