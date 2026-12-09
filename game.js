@@ -18,6 +18,11 @@ const game = {
     { x: 780, y: 120, active: true },
     { x: 180, y: -150, active: true }
   ],
+  obstacles: [
+    { x: 380, y: 100 },
+    { x: 570, y: -350 },
+    { x: 380, y: -800 }
+  ],
   player: { x: 480, y: 465, steering: 0, lateralSpeed: 0, wheelRotation: 0 }
 };
 
@@ -74,6 +79,7 @@ function update(deltaTime) {
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
   updatePickups(deltaTime);
+  updateObstacles(deltaTime);
 }
 
 function updatePickups(deltaTime) {
@@ -89,6 +95,15 @@ function updatePickups(deltaTime) {
       pickup.y = -60 - Math.random() * 180;
       pickup.x = Math.random() < 0.5 ? 180 : 780;
       pickup.active = true;
+    }
+  }
+}
+
+function updateObstacles(deltaTime) {
+  for (const obstacle of game.obstacles) {
+    obstacle.y += game.speed * deltaTime;
+    if (obstacle.y > canvas.height + 40) {
+      obstacle.y = -100 - Math.random() * 260;
     }
   }
 }
@@ -133,9 +148,28 @@ function render() {
 
   drawRiskLanes();
   drawPickups();
+  drawObstacles();
   drawPlayer();
   if (game.state === "ready") drawReadyOverlay();
   drawEnergyHUD();
+}
+
+function drawObstacles() {
+  for (const obstacle of game.obstacles) {
+    context.save();
+    context.translate(obstacle.x, obstacle.y);
+    context.fillStyle = "#141c29";
+    context.fillRect(-28, -25, 56, 50);
+    context.fillStyle = "#d56a43";
+    context.fillRect(-22, -20, 44, 40);
+    context.fillStyle = "#f4b34e";
+    context.fillRect(-18, -16, 10, 8);
+    context.fillRect(8, 8, 10, 8);
+    context.fillStyle = "#743d35";
+    context.fillRect(-18, 8, 10, 8);
+    context.fillRect(8, -16, 10, 8);
+    context.restore();
+  }
 }
 
 function drawEnergyHUD() {
