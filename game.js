@@ -56,7 +56,8 @@ window.addEventListener("keydown", (event) => {
     game.state = "level2-ready";
     game.distance = 0;
     game.segment = 1;
-    game.speed = 180;
+    game.speed = 245;
+    game.player.x = 480;
   } else if (event.key === "Enter" && game.state === "level2-ready") {
     game.state = "racing";
   }
@@ -179,8 +180,8 @@ function render() {
   context.fillStyle = "#09131f";
   context.fillRect(0, 0, canvas.width, canvas.height);
 
-  const roadLeft = 240;
-  const roadWidth = 480;
+  const roadLeft = game.level === 2 ? 270 : 240;
+  const roadWidth = game.level === 2 ? 420 : 480;
   context.fillStyle = "#202c3b";
   context.fillRect(roadLeft, 0, roadWidth, canvas.height);
 
@@ -196,6 +197,16 @@ function render() {
   context.moveTo(canvas.width / 2, 0);
   context.lineTo(canvas.width / 2, canvas.height);
   context.stroke();
+  if (game.level === 2) {
+    context.lineWidth = 2;
+    context.setLineDash([18, 20]);
+    context.beginPath();
+    context.moveTo(roadLeft + roadWidth * 0.25, 0);
+    context.lineTo(roadLeft + roadWidth * 0.25, canvas.height);
+    context.moveTo(roadLeft + roadWidth * 0.75, 0);
+    context.lineTo(roadLeft + roadWidth * 0.75, canvas.height);
+    context.stroke();
+  }
   context.setLineDash([]);
 
   context.fillStyle = "#142a30";

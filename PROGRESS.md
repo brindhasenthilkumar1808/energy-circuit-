@@ -23,4 +23,5 @@
 | 19 | Collision Penalties | Node syntax + diff check and one-time collision penalty test passed | `043c1cc` | Verified on `origin/main` |
 | 20 | Complete Level 1 | Node syntax + diff check and both race-step/finish-state checks passed | `d6aae93` | Verified on `origin/main` |
 | 21 | Interactive Tutorial | Node syntax + diff check and steer/collect/boost tutorial completion passed | `9b9abd3` | Verified on `origin/main` |
-| 22 | Level Progression | Node syntax + diff check and Level 1-to-2 transition passed | Pending | Pending |
+| 22 | Level Progression | Node syntax + diff check and Level 1-to-2 transition passed | `0b9cc8a` | Verified on `origin/main` |
+| 23 | Level 2 Track | Node syntax + diff check and Level 2 lane/speed render passed | Pending | Pending |
