@@ -2,6 +2,7 @@
 
 const canvas = document.querySelector("#game");
 const context = canvas.getContext("2d");
+context.imageSmoothingEnabled = false;
 const LEVEL_ONE_DISTANCE = 1200;
 const LEVEL_ONE_SPLIT = LEVEL_ONE_DISTANCE / 2;
 const LEVEL_TWO_DISTANCE = 1800;
