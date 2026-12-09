@@ -7,11 +7,32 @@ const game = {
   lastFrame: 0,
   elapsed: 0,
   running: true,
-  player: { x: 480, y: 465 }
+  player: { x: 480, y: 465, steering: 0 }
 };
 
+const pressedKeys = new Set();
+const steeringKeys = new Set(["ArrowLeft", "ArrowRight", "a", "d", "A", "D"]);
+
+window.addEventListener("keydown", (event) => {
+  if (steeringKeys.has(event.key)) event.preventDefault();
+  pressedKeys.add(event.key);
+});
+
+window.addEventListener("keyup", (event) => {
+  pressedKeys.delete(event.key);
+});
+
+window.addEventListener("blur", () => pressedKeys.clear());
+
 function update(deltaTime) {
-  if (game.running) game.elapsed += deltaTime;
+  if (!game.running) return;
+  game.elapsed += deltaTime;
+
+  const left = pressedKeys.has("ArrowLeft") || pressedKeys.has("a") || pressedKeys.has("A");
+  const right = pressedKeys.has("ArrowRight") || pressedKeys.has("d") || pressedKeys.has("D");
+  game.player.steering = Number(right) - Number(left);
+  game.player.x += game.player.steering * 300 * deltaTime;
+  game.player.x = Math.max(270, Math.min(690, game.player.x));
 }
 
 function render() {

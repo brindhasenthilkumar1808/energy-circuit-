@@ -5,4 +5,5 @@
 | 01 | Project Setup | Node syntax + diff check passed | `f2c91a9` | Verified on `origin/main` |
 | 02 | Canvas Engine | Node syntax + diff check passed | `d7d5c6e` | Verified on `origin/main` |
 | 03 | Racing Track | Node syntax + diff check and browser render passed | `9fd8943` | Verified on `origin/main` |
-| 04 | Player Sprite | Node syntax + diff check and browser render passed | Pending | Pending |
+| 04 | Player Sprite | Node syntax + diff check and browser render passed | `3e90259` | Verified on `origin/main` |
+| 05 | Player Controls | Node syntax + diff check and browser steering input passed | Pending | Pending |
