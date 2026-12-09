@@ -119,6 +119,18 @@ function saveProgress() {
 
 loadProgress();
 
+window.energyCircuitValidation = function validateGameplay() {
+  return {
+    canvas: canvas.width === 960 && canvas.height === 600,
+    player: Boolean(game.player),
+    energyPickups: game.pickups.length >= 3,
+    obstacles: game.obstacles.length >= 3,
+    levelTwoTargets: game.targets.length === 2,
+    dynamicHazards: game.hazards.length >= 2,
+    levelsAvailable: LEVEL_ONE_DISTANCE > 0 && LEVEL_TWO_DISTANCE > 0
+  };
+};
+
 const pressedKeys = new Set();
 const controlKeys = new Set([
   "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "a", "d", "w", "s", "A", "D", "W", "S"

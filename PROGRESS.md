@@ -47,4 +47,5 @@
 | 43 | Environment Polish | Node syntax + diff check and scrolling star-field passed | `711789a` | Verified on `origin/main` |
 | 44 | Responsive UI | Node syntax + diff check and pointer/touch canvas support passed | `80d0b5c` | Verified on `origin/main` |
 | 45 | Save Progress | Node syntax + diff check and localStorage best-score persistence passed | `80be130` | Verified on `origin/main` |
-| 46 | Difficulty Balancing | Node syntax + diff check and Level 2 HARD label passed | Pending | Pending |
+| 46 | Difficulty Balancing | Node syntax + diff check and Level 2 HARD label passed | `7740ebc` | Verified on `origin/main` |
+| 47 | Gameplay Validation | Node syntax + diff check and validation API passed | Pending | Pending |
