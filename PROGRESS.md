@@ -46,4 +46,5 @@
 | 42 | Particle Effects | Node syntax + diff check and pickup/impact particle spawning passed | `f8ee16f` | Verified on `origin/main` |
 | 43 | Environment Polish | Node syntax + diff check and scrolling star-field passed | `711789a` | Verified on `origin/main` |
 | 44 | Responsive UI | Node syntax + diff check and pointer/touch canvas support passed | `80d0b5c` | Verified on `origin/main` |
-| 45 | Save Progress | Node syntax + diff check and localStorage best-score persistence passed | Pending | Pending |
+| 45 | Save Progress | Node syntax + diff check and localStorage best-score persistence passed | `80be130` | Verified on `origin/main` |
+| 46 | Difficulty Balancing | Node syntax + diff check and Level 2 HARD label passed | Pending | Pending |

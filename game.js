@@ -54,6 +54,7 @@ const game = {
   score: 0,
   bestScore: 0,
   raceTime: 0,
+  difficulty: "HARD",
   energy: 0,
   pickupReward: 0,
   pickupFlash: 0,
@@ -543,6 +544,8 @@ function drawTargetProgress() {
   context.font = "600 12px Segoe UI, sans-serif";
   const status = game.targetsValidated ? "BOTH TARGETS LOCKED" : "TAG BOTH SIDE TARGETS";
   context.fillText(status, canvas.width - 26, 72);
+  context.fillStyle = "#ff557a";
+  context.fillText(`DIFFICULTY  ${game.difficulty}`, canvas.width - 26, 120);
   const remaining = Math.max(0, LEVEL_TWO_DISTANCE - game.distance);
   context.fillStyle = "#263747";
   context.fillRect(canvas.width - 232, 84, 206, 6);
