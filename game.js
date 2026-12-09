@@ -9,6 +9,11 @@ const game = {
   state: "ready",
   trackOffset: 0,
   speed: 180,
+  pickups: [
+    { x: 360, y: -70, active: true },
+    { x: 600, y: 170, active: true },
+    { x: 360, y: 410, active: true }
+  ],
   player: { x: 480, y: 465, steering: 0, lateralSpeed: 0, wheelRotation: 0 }
 };
 
@@ -58,6 +63,17 @@ function update(deltaTime) {
   game.speed = Math.max(0, Math.min(420, game.speed + longitudinalAcceleration * deltaTime));
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
+  updatePickups(deltaTime);
+}
+
+function updatePickups(deltaTime) {
+  for (const pickup of game.pickups) {
+    pickup.y += game.speed * deltaTime;
+    if (pickup.y > canvas.height + 30) {
+      pickup.y = -60 - Math.random() * 180;
+      pickup.x = Math.random() < 0.5 ? 360 : 600;
+    }
+  }
 }
 
 function getPlayerBounds() {
@@ -98,8 +114,27 @@ function render() {
   context.fillRect(0, 0, roadLeft - 4, canvas.height);
   context.fillRect(roadLeft + roadWidth + 4, 0, canvas.width, canvas.height);
 
+  drawPickups();
   drawPlayer();
   if (game.state === "ready") drawReadyOverlay();
+}
+
+function drawPickups() {
+  for (const pickup of game.pickups) {
+    context.save();
+    context.translate(pickup.x, pickup.y);
+    context.shadowColor = "#54f5d2";
+    context.shadowBlur = 18;
+    context.fillStyle = "#54f5d2";
+    context.beginPath();
+    context.moveTo(0, -13);
+    context.lineTo(11, 0);
+    context.lineTo(0, 13);
+    context.lineTo(-11, 0);
+    context.closePath();
+    context.fill();
+    context.restore();
+  }
 }
 
 function drawReadyOverlay() {

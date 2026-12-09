@@ -11,4 +11,5 @@
 | 07 | Single-Screen Layout | Node syntax + diff check and 400x500 viewport fit passed | `0d5b6fe` | Verified on `origin/main` |
 | 08 | Sprite Animation | Node syntax + diff check and browser render passed | `40e5702` | Verified on `origin/main` |
 | 09 | Collision Detection | Node syntax + diff check and browser boundary collision passed | `e1f87f1` | Verified on `origin/main` |
-| 10 | Game State Management | Node syntax + diff check and ready-to-race transition passed | Pending | Pending |
+| 10 | Game State Management | Node syntax + diff check and ready-to-race transition passed | `dd0f61e` | Verified on `origin/main` |
+| 11 | Energy Pickup System | Node syntax + diff check and browser pickup rendering passed | Pending | Pending |
