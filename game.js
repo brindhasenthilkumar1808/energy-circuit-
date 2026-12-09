@@ -7,14 +7,18 @@ const game = {
   lastFrame: 0,
   elapsed: 0,
   running: true,
-  player: { x: 480, y: 465, steering: 0 }
+  trackOffset: 0,
+  speed: 180,
+  player: { x: 480, y: 465, steering: 0, lateralSpeed: 0 }
 };
 
 const pressedKeys = new Set();
-const steeringKeys = new Set(["ArrowLeft", "ArrowRight", "a", "d", "A", "D"]);
+const controlKeys = new Set([
+  "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "d", "w", "s", "A", "D", "W", "S"
+]);
 
 window.addEventListener("keydown", (event) => {
-  if (steeringKeys.has(event.key)) event.preventDefault();
+  if (controlKeys.has(event.key)) event.preventDefault();
   pressedKeys.add(event.key);
 });
 
@@ -30,9 +34,20 @@ function update(deltaTime) {
 
   const left = pressedKeys.has("ArrowLeft") || pressedKeys.has("a") || pressedKeys.has("A");
   const right = pressedKeys.has("ArrowRight") || pressedKeys.has("d") || pressedKeys.has("D");
+  const throttle = pressedKeys.has("ArrowUp") || pressedKeys.has("w") || pressedKeys.has("W");
+  const brake = pressedKeys.has("ArrowDown") || pressedKeys.has("s") || pressedKeys.has("S");
   game.player.steering = Number(right) - Number(left);
-  game.player.x += game.player.steering * 300 * deltaTime;
-  game.player.x = Math.max(270, Math.min(690, game.player.x));
+  game.player.lateralSpeed += game.player.steering * 1000 * deltaTime;
+  if (game.player.steering === 0) game.player.lateralSpeed *= Math.exp(-5 * deltaTime);
+  game.player.x += game.player.lateralSpeed * deltaTime;
+  if (game.player.x < 270 || game.player.x > 690) {
+    game.player.x = Math.max(270, Math.min(690, game.player.x));
+    game.player.lateralSpeed = 0;
+  }
+
+  const longitudinalAcceleration = throttle ? 145 : brake ? -260 : -48;
+  game.speed = Math.max(0, Math.min(420, game.speed + longitudinalAcceleration * deltaTime));
+  game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
 }
 
 function render() {
@@ -51,7 +66,7 @@ function render() {
   context.strokeStyle = "rgba(228, 243, 255, 0.6)";
   context.lineWidth = 3;
   context.setLineDash([34, 30]);
-  context.lineDashOffset = -(game.elapsed * 150) % 64;
+  context.lineDashOffset = -game.trackOffset;
   context.beginPath();
   context.moveTo(canvas.width / 2, 0);
   context.lineTo(canvas.width / 2, canvas.height);
