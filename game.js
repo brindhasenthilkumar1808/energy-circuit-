@@ -4,6 +4,7 @@ const canvas = document.querySelector("#game");
 const context = canvas.getContext("2d");
 const LEVEL_ONE_DISTANCE = 1200;
 const LEVEL_ONE_SPLIT = LEVEL_ONE_DISTANCE / 2;
+const LEVEL_TWO_DISTANCE = 1800;
 
 const game = {
   lastFrame: 0,
@@ -120,6 +121,8 @@ function update(deltaTime) {
   if (game.level === 1) {
     if (game.distance >= LEVEL_ONE_SPLIT) game.segment = 2;
     if (game.distance >= LEVEL_ONE_DISTANCE) game.state = "level1-complete";
+  } else if (game.targetsValidated && game.distance >= LEVEL_TWO_DISTANCE) {
+    game.state = "game-complete";
   }
   updatePickups(deltaTime);
   updateObstacles(deltaTime);
@@ -296,6 +299,7 @@ function render() {
   if (game.state === "ready") drawReadyOverlay();
   if (game.state === "level2-ready") drawLevelTwoReadyOverlay();
   if (game.state === "level1-complete") drawLevelCompleteOverlay();
+  if (game.state === "game-complete") drawGameCompleteOverlay();
   if (!game.tutorialComplete && game.state === "racing") drawTutorialHint();
   drawLevelProgress();
   drawTargetProgress();
@@ -324,6 +328,13 @@ function drawTargetProgress() {
   context.font = "600 12px Segoe UI, sans-serif";
   const status = game.targetsValidated ? "BOTH TARGETS LOCKED" : "TAG BOTH SIDE TARGETS";
   context.fillText(status, canvas.width - 26, 72);
+  const remaining = Math.max(0, LEVEL_TWO_DISTANCE - game.distance);
+  context.fillStyle = "#263747";
+  context.fillRect(canvas.width - 232, 84, 206, 6);
+  context.fillStyle = "#ff8c63";
+  context.fillRect(canvas.width - 232, 84, 206 * Math.min(1, game.distance / LEVEL_TWO_DISTANCE), 6);
+  context.fillStyle = "#a9c5d7";
+  context.fillText(`${Math.ceil(remaining)}m TO FINISH`, canvas.width - 26, 106);
 }
 
 function drawLevelProgress() {
@@ -343,7 +354,8 @@ function drawLevelProgress() {
 }
 
 function drawFinishLine() {
-  const remaining = LEVEL_ONE_DISTANCE - game.distance;
+  const targetDistance = game.level === 2 ? LEVEL_TWO_DISTANCE : LEVEL_ONE_DISTANCE;
+  const remaining = targetDistance - game.distance;
   if (remaining < 600 && remaining > 0) {
     const y = game.player.y - remaining;
     for (let x = 0; x < canvas.width; x += 32) {
@@ -363,6 +375,18 @@ function drawLevelCompleteOverlay() {
   context.fillStyle = "#eaf5ff";
   context.font = "600 20px Segoe UI, sans-serif";
   context.fillText("Two-step circuit complete  ·  Press ENTER for Level 2", canvas.width / 2, canvas.height / 2 + 28);
+}
+
+function drawGameCompleteOverlay() {
+  context.fillStyle = "rgba(4, 12, 22, 0.84)";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.textAlign = "center";
+  context.fillStyle = "#54f5d2";
+  context.font = "800 46px Segoe UI, sans-serif";
+  context.fillText("CIRCUIT MASTER", canvas.width / 2, canvas.height / 2 - 14);
+  context.fillStyle = "#eaf5ff";
+  context.font = "600 20px Segoe UI, sans-serif";
+  context.fillText("Both targets secured. Race complete.", canvas.width / 2, canvas.height / 2 + 28);
 }
 
 function drawLevelTwoReadyOverlay() {
