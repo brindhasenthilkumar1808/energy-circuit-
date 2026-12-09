@@ -31,6 +31,10 @@ const game = {
     { x: 570, y: -350 },
     { x: 380, y: -800 }
   ],
+  hazards: [
+    { x: 480, y: -140, phase: 0 },
+    { x: 480, y: -620, phase: 2.4 }
+  ],
   targets: [
     { x: 180, y: 300, label: "A", active: true },
     { x: 780, y: 80, label: "B", active: true }
@@ -117,6 +121,7 @@ function update(deltaTime) {
   updatePickups(deltaTime);
   updateObstacles(deltaTime);
   updateTargets(deltaTime);
+  updateHazards(deltaTime);
   resolveObstacleCollisions();
 
   if (!game.tutorialComplete) {
@@ -170,6 +175,18 @@ function updateTargets(deltaTime) {
     if (target.active && target.y > canvas.height + 35) {
       target.y = -100 - Math.random() * 260;
       target.active = true;
+    }
+  }
+}
+
+function updateHazards(deltaTime) {
+  if (game.level !== 2) return;
+  for (const hazard of game.hazards) {
+    hazard.y += game.speed * deltaTime;
+    hazard.x = 480 + Math.sin(game.elapsed * 2.4 + hazard.phase) * 125;
+    if (hazard.y > canvas.height + 40) {
+      hazard.y = -120 - Math.random() * 360;
+      hazard.phase = Math.random() * Math.PI * 2;
     }
   }
 }
@@ -241,6 +258,7 @@ function render() {
   drawRiskLanes();
   drawPickups();
   drawObstacles();
+  drawHazards();
   drawTargets();
   drawFinishLine();
   drawPlayer();
@@ -350,6 +368,35 @@ function drawTutorialHint() {
   context.fillStyle = "#f4b34e";
   context.font = "700 15px Segoe UI, sans-serif";
   context.fillText(steps[game.tutorialStep], canvas.width / 2, canvas.height - 43);
+}
+
+function drawHazards() {
+  if (game.level !== 2) return;
+  for (const hazard of game.hazards) {
+    context.save();
+    context.translate(hazard.x, hazard.y);
+    context.rotate(game.elapsed * 2);
+    context.shadowColor = "#ff557a";
+    context.shadowBlur = 18;
+    context.fillStyle = "#ff557a";
+    context.beginPath();
+    for (let point = 0; point < 8; point++) {
+      const radius = point % 2 === 0 ? 24 : 12;
+      const angle = point * Math.PI / 4;
+      const x = Math.cos(angle) * radius;
+      const y = Math.sin(angle) * radius;
+      if (point === 0) context.moveTo(x, y);
+      else context.lineTo(x, y);
+    }
+    context.closePath();
+    context.fill();
+    context.shadowBlur = 0;
+    context.fillStyle = "#fff0a5";
+    context.beginPath();
+    context.arc(0, 0, 5, 0, Math.PI * 2);
+    context.fill();
+    context.restore();
+  }
 }
 
 function drawTargets() {
