@@ -42,4 +42,5 @@
 | 38 | Win State | Node syntax + diff check and win-to-menu transition passed | `76c773f` | Verified on `origin/main` |
 | 39 | Lose State | Node syntax + diff check and crash/time lose condition passed | `5827c3a` | Verified on `origin/main` |
 | 40 | Sound Effects | Node syntax + diff check and Web Audio tone hooks passed | `7de7891` | Verified on `origin/main` |
-| 41 | Background Music | Node syntax + diff check and racing-only music loop passed | Pending | Pending |
+| 41 | Background Music | Node syntax + diff check and racing-only music loop passed | `a32adcd` | Verified on `origin/main` |
+| 42 | Particle Effects | Node syntax + diff check and pickup/impact particle spawning passed | Pending | Pending |

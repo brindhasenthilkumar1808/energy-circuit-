@@ -60,6 +60,7 @@ const game = {
   boostWasActive: false,
   boostCooldown: 0,
   crashes: 0,
+  particles: [],
   tutorialStep: 0,
   tutorialComplete: false,
   pickups: [
@@ -208,6 +209,7 @@ function update(deltaTime) {
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
   game.player.invulnerability = Math.max(0, game.player.invulnerability - deltaTime);
+  updateParticles(deltaTime);
   game.pickupFlash = Math.max(0, game.pickupFlash - deltaTime);
   game.distance += game.speed * deltaTime;
   game.score += game.speed * deltaTime * 0.1;
@@ -234,6 +236,39 @@ function update(deltaTime) {
   }
 }
 
+function spawnParticles(x, y, color, count) {
+  for (let i = 0; i < count; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 50 + Math.random() * 130;
+    game.particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 0.5 + Math.random() * 0.5,
+      color
+    });
+  }
+  if (game.particles.length > 180) game.particles.splice(0, game.particles.length - 180);
+}
+
+function updateParticles(deltaTime) {
+  for (const particle of game.particles) {
+    particle.x += particle.vx * deltaTime;
+    particle.y += particle.vy * deltaTime;
+    particle.life -= deltaTime;
+  }
+  game.particles = game.particles.filter((particle) => particle.life > 0);
+}
+
+function drawParticles() {
+  for (const particle of game.particles) {
+    context.globalAlpha = Math.min(1, particle.life * 2);
+    context.fillStyle = particle.color;
+    context.fillRect(particle.x - 2, particle.y - 2, 4, 4);
+  }
+  context.globalAlpha = 1;
+}
+
 function updatePickups(deltaTime) {
   for (const pickup of game.pickups) {
     pickup.y += game.speed * deltaTime;
@@ -249,6 +284,7 @@ function updatePickups(deltaTime) {
       game.energy = Math.min(100, game.energy + game.pickupReward);
       game.score += game.level === 2 ? 200 : 100;
       playTone(620, 0.12, "sine", 0.06);
+      spawnParticles(pickup.x, pickup.y, "#54f5d2", 18);
       game.pickupFlash = 0.9;
       pickup.active = false;
     }
@@ -332,6 +368,7 @@ function resolveHazardCollisions() {
 function applyImpact(energyLoss, speedLoss) {
   game.crashes += 1;
   playTone(110, 0.18, "sawtooth", 0.07);
+  spawnParticles(game.player.x, game.player.y, "#ff557a", 24);
   if (game.crashes >= 6) game.state = "lost";
   game.score = Math.max(0, game.score - 100);
   game.energy = Math.max(0, game.energy - energyLoss);
@@ -395,6 +432,7 @@ function render() {
   drawFinishLine();
   drawPlayer();
   drawPickupReward();
+  drawParticles();
   if (game.state === "menu") drawMainMenu();
   if (game.state === "ready") drawReadyOverlay();
   if (game.state === "paused") drawPausedOverlay();
