@@ -90,6 +90,9 @@ window.addEventListener("keydown", (event) => {
     game.player.x = 480;
   } else if (event.key === "Enter" && game.state === "level2-ready") {
     game.state = "racing";
+  } else if (event.key === "Enter" && game.state === "game-complete") {
+    resetRace();
+    game.state = "menu";
   }
 });
 
@@ -132,6 +135,7 @@ function update(deltaTime) {
   if (game.state !== "racing") return;
   game.elapsed += deltaTime;
   game.raceTime += deltaTime;
+  if (game.raceTime >= 150) game.state = "lost";
 
   const left = pressedKeys.has("ArrowLeft") || pressedKeys.has("a") || pressedKeys.has("A");
   const right = pressedKeys.has("ArrowRight") || pressedKeys.has("d") || pressedKeys.has("D");
@@ -474,6 +478,9 @@ function drawGameCompleteOverlay() {
   context.fillStyle = "#eaf5ff";
   context.font = "600 20px Segoe UI, sans-serif";
   context.fillText("Both targets secured. Race complete.", canvas.width / 2, canvas.height / 2 + 28);
+  context.fillStyle = "#a9c5d7";
+  context.font = "600 16px Segoe UI, sans-serif";
+  context.fillText("Press ENTER for main menu", canvas.width / 2, canvas.height / 2 + 58);
 }
 
 function drawLevelTwoReadyOverlay() {
