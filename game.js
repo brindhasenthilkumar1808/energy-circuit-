@@ -18,6 +18,8 @@ const game = {
   boostWasActive: false,
   boostCooldown: 0,
   crashes: 0,
+  tutorialStep: 0,
+  tutorialComplete: false,
   pickups: [
     { x: 180, y: 330, active: true },
     { x: 780, y: 120, active: true },
@@ -97,6 +99,15 @@ function update(deltaTime) {
   updatePickups(deltaTime);
   updateObstacles(deltaTime);
   resolveObstacleCollisions();
+
+  if (!game.tutorialComplete) {
+    if (game.tutorialStep === 0 && Math.abs(game.player.x - 480) > 120) game.tutorialStep = 1;
+    if (game.tutorialStep === 1 && game.energy > 0) game.tutorialStep = 2;
+    if (game.tutorialStep === 2 && game.boosting) {
+      game.tutorialStep = 3;
+      game.tutorialComplete = true;
+    }
+  }
 }
 
 function updatePickups(deltaTime) {
@@ -187,6 +198,7 @@ function render() {
   drawPlayer();
   if (game.state === "ready") drawReadyOverlay();
   if (game.state === "level1-complete") drawLevelCompleteOverlay();
+  if (!game.tutorialComplete && game.state === "racing") drawTutorialHint();
   drawLevelProgress();
   drawEnergyHUD();
 }
@@ -245,6 +257,20 @@ function drawObstacles() {
     context.fillRect(8, -16, 10, 8);
     context.restore();
   }
+}
+
+function drawTutorialHint() {
+  const steps = [
+    "STEER INTO A RISK LANE  [← / →]",
+    "GRAB AN ENERGY CELL",
+    "HOLD SPACE TO BOOST"
+  ];
+  context.fillStyle = "rgba(4, 12, 22, 0.82)";
+  context.fillRect(canvas.width / 2 - 205, canvas.height - 70, 410, 42);
+  context.textAlign = "center";
+  context.fillStyle = "#f4b34e";
+  context.font = "700 15px Segoe UI, sans-serif";
+  context.fillText(steps[game.tutorialStep], canvas.width / 2, canvas.height - 43);
 }
 
 function drawEnergyHUD() {
@@ -327,7 +353,8 @@ function drawReadyOverlay() {
   context.fillText("READY TO RACE?", canvas.width / 2, canvas.height / 2 - 18);
   context.fillStyle = "#eaf5ff";
   context.font = "600 20px Segoe UI, sans-serif";
-  context.fillText("Press ENTER to start", canvas.width / 2, canvas.height / 2 + 24);
+  context.fillText("← / → steer  ·  ↑ accelerate  ·  SPACE boost", canvas.width / 2, canvas.height / 2 + 18);
+  context.fillText("Press ENTER to start", canvas.width / 2, canvas.height / 2 + 52);
 }
 
 function drawPlayer() {
