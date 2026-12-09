@@ -37,4 +37,5 @@
 | 33 | Speed HUD | Node syntax + diff check and speed conversion test passed | `42ffa17` | Verified on `origin/main` |
 | 34 | Pause and Resume | Node syntax + diff check and P/Escape state toggle passed | `6143ddb` | Verified on `origin/main` |
 | 35 | Restart System | Node syntax + diff check and complete state reset passed | `ce94e21` | Verified on `origin/main` |
-| 36 | Main Menu | Node syntax + diff check and menu-to-ready transition passed | Pending | Pending |
+| 36 | Main Menu | Node syntax + diff check and menu-to-ready transition passed | `68075f4` | Verified on `origin/main` |
+| 37 | Level Selection | Node syntax + diff check and 1/2 level-selection bindings passed | Pending | Pending |

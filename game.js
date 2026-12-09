@@ -71,6 +71,13 @@ window.addEventListener("keydown", (event) => {
   if (event.key === "r" || event.key === "R") resetRace();
   if (event.key === "Enter" && game.state === "menu") {
     game.state = "ready";
+  } else if (game.state === "menu" && event.key === "1") {
+    game.level = 1;
+    game.state = "ready";
+  } else if (game.state === "menu" && event.key === "2") {
+    game.level = 2;
+    game.state = "level2-ready";
+    game.speed = 245;
   } else if ((event.key === "Enter" || event.key === " ") && game.state === "ready") {
     game.state = "racing";
   } else if (event.key === "Enter" && game.state === "level1-complete") {
@@ -668,6 +675,7 @@ function drawMainMenu() {
   context.fillStyle = "#eaf5ff";
   context.font = "600 18px Segoe UI, sans-serif";
   context.fillText("ENTER  START RACE", canvas.width / 2, canvas.height / 2 + 20);
+  context.fillText("1  LEVEL 1  ·  2  LEVEL 2", canvas.width / 2, canvas.height / 2 + 36);
   context.fillStyle = "#a9c5d7";
   context.font = "600 14px Segoe UI, sans-serif";
   context.fillText("Collect energy  ·  Use boost  ·  Clear both levels", canvas.width / 2, canvas.height / 2 + 52);
