@@ -102,6 +102,18 @@ function resetRace() {
   game.crashes = 0;
   game.targetsCollected = 0;
   game.targetsValidated = false;
+  game.boostCooldown = 0;
+  game.boosting = false;
+  game.pickupFlash = 0;
+  game.tutorialStep = 0;
+  game.tutorialComplete = false;
+  for (const pickup of game.pickups) pickup.active = true;
+  for (const obstacle of game.obstacles) {
+    obstacle.collided = false;
+  }
+  for (const hazard of game.hazards) {
+    hazard.collided = false;
+  }
   game.player.x = 480;
   game.player.lateralSpeed = 0;
   pressedKeys.clear();

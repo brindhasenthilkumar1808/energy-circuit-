@@ -35,4 +35,5 @@
 | 31 | Score System | Node syntax + diff check and pickup/target score award tests passed | `9e2db15` | Verified on `origin/main` |
 | 32 | Timer System | Node syntax + diff check and timer start-state test passed | `6e1bb5e` | Verified on `origin/main` |
 | 33 | Speed HUD | Node syntax + diff check and speed conversion test passed | `42ffa17` | Verified on `origin/main` |
-| 34 | Pause and Resume | Pending | Pending | Pending |
+| 34 | Pause and Resume | Node syntax + diff check and P/Escape state toggle passed | `6143ddb` | Verified on `origin/main` |
+| 35 | Restart System | Node syntax + diff check and complete state reset passed | Pending | Pending |
