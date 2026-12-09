@@ -6,7 +6,7 @@ const context = canvas.getContext("2d");
 const game = {
   lastFrame: 0,
   elapsed: 0,
-  running: true,
+  state: "ready",
   trackOffset: 0,
   speed: 180,
   player: { x: 480, y: 465, steering: 0, lateralSpeed: 0, wheelRotation: 0 }
@@ -20,6 +20,9 @@ const controlKeys = new Set([
 window.addEventListener("keydown", (event) => {
   if (controlKeys.has(event.key)) event.preventDefault();
   pressedKeys.add(event.key);
+  if ((event.key === "Enter" || event.key === " ") && game.state === "ready") {
+    game.state = "racing";
+  }
 });
 
 window.addEventListener("keyup", (event) => {
@@ -29,7 +32,7 @@ window.addEventListener("keyup", (event) => {
 window.addEventListener("blur", () => pressedKeys.clear());
 
 function update(deltaTime) {
-  if (!game.running) return;
+  if (game.state !== "racing") return;
   game.elapsed += deltaTime;
 
   const left = pressedKeys.has("ArrowLeft") || pressedKeys.has("a") || pressedKeys.has("A");
@@ -96,6 +99,19 @@ function render() {
   context.fillRect(roadLeft + roadWidth + 4, 0, canvas.width, canvas.height);
 
   drawPlayer();
+  if (game.state === "ready") drawReadyOverlay();
+}
+
+function drawReadyOverlay() {
+  context.fillStyle = "rgba(4, 12, 22, 0.78)";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.textAlign = "center";
+  context.fillStyle = "#54f5d2";
+  context.font = "800 42px Segoe UI, sans-serif";
+  context.fillText("READY TO RACE?", canvas.width / 2, canvas.height / 2 - 18);
+  context.fillStyle = "#eaf5ff";
+  context.font = "600 20px Segoe UI, sans-serif";
+  context.fillText("Press ENTER to start", canvas.width / 2, canvas.height / 2 + 24);
 }
 
 function drawPlayer() {

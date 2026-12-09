@@ -10,4 +10,5 @@
 | 06 | Racing Physics | Node syntax + diff check and browser driving input passed | `a56fd6c` | Verified on `origin/main` |
 | 07 | Single-Screen Layout | Node syntax + diff check and 400x500 viewport fit passed | `0d5b6fe` | Verified on `origin/main` |
 | 08 | Sprite Animation | Node syntax + diff check and browser render passed | `40e5702` | Verified on `origin/main` |
-| 09 | Collision Detection | Node syntax + diff check and browser boundary collision passed | Pending | Pending |
+| 09 | Collision Detection | Node syntax + diff check and browser boundary collision passed | `e1f87f1` | Verified on `origin/main` |
+| 10 | Game State Management | Node syntax + diff check and ready-to-race transition passed | Pending | Pending |
