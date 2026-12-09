@@ -39,4 +39,5 @@
 | 35 | Restart System | Node syntax + diff check and complete state reset passed | `ce94e21` | Verified on `origin/main` |
 | 36 | Main Menu | Node syntax + diff check and menu-to-ready transition passed | `68075f4` | Verified on `origin/main` |
 | 37 | Level Selection | Node syntax + diff check and 1/2 level-selection bindings passed | `02cb2bf` | Verified on `origin/main` |
-| 38 | Win State | Node syntax + diff check and win-to-menu transition passed | Pending | Pending |
+| 38 | Win State | Node syntax + diff check and win-to-menu transition passed | `76c773f` | Verified on `origin/main` |
+| 39 | Lose State | Node syntax + diff check and crash/time lose condition passed | Pending | Pending |

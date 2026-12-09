@@ -93,6 +93,9 @@ window.addEventListener("keydown", (event) => {
   } else if (event.key === "Enter" && game.state === "game-complete") {
     resetRace();
     game.state = "menu";
+  } else if (event.key === "Enter" && game.state === "lost") {
+    resetRace();
+    game.state = "menu";
   }
 });
 
@@ -289,6 +292,7 @@ function resolveHazardCollisions() {
 
 function applyImpact(energyLoss, speedLoss) {
   game.crashes += 1;
+  if (game.crashes >= 6) game.state = "lost";
   game.score = Math.max(0, game.score - 100);
   game.energy = Math.max(0, game.energy - energyLoss);
   game.speed = Math.max(70, game.speed - speedLoss);
@@ -357,6 +361,7 @@ function render() {
   if (game.state === "level2-ready") drawLevelTwoReadyOverlay();
   if (game.state === "level1-complete") drawLevelCompleteOverlay();
   if (game.state === "game-complete") drawGameCompleteOverlay();
+  if (game.state === "lost") drawLoseOverlay();
   if (!game.tutorialComplete && game.state === "racing") drawTutorialHint();
   drawLevelProgress();
   drawTargetProgress();
@@ -479,6 +484,20 @@ function drawGameCompleteOverlay() {
   context.font = "600 20px Segoe UI, sans-serif";
   context.fillText("Both targets secured. Race complete.", canvas.width / 2, canvas.height / 2 + 28);
   context.fillStyle = "#a9c5d7";
+  context.font = "600 16px Segoe UI, sans-serif";
+  context.fillText("Press ENTER for main menu", canvas.width / 2, canvas.height / 2 + 58);
+}
+
+function drawLoseOverlay() {
+  context.fillStyle = "rgba(12, 8, 18, 0.86)";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.textAlign = "center";
+  context.fillStyle = "#ff557a";
+  context.font = "800 46px Segoe UI, sans-serif";
+  context.fillText("CIRCUIT FAILED", canvas.width / 2, canvas.height / 2 - 14);
+  context.fillStyle = "#eaf5ff";
+  context.font = "600 20px Segoe UI, sans-serif";
+  context.fillText("Too many impacts or time limit reached", canvas.width / 2, canvas.height / 2 + 28);
   context.font = "600 16px Segoe UI, sans-serif";
   context.fillText("Press ENTER for main menu", canvas.width / 2, canvas.height / 2 + 58);
 }
