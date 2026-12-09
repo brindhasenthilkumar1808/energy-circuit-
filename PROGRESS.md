@@ -45,4 +45,5 @@
 | 41 | Background Music | Node syntax + diff check and racing-only music loop passed | `a32adcd` | Verified on `origin/main` |
 | 42 | Particle Effects | Node syntax + diff check and pickup/impact particle spawning passed | `f8ee16f` | Verified on `origin/main` |
 | 43 | Environment Polish | Node syntax + diff check and scrolling star-field passed | `711789a` | Verified on `origin/main` |
-| 44 | Responsive UI | Node syntax + diff check and pointer/touch canvas support passed | Pending | Pending |
+| 44 | Responsive UI | Node syntax + diff check and pointer/touch canvas support passed | `80d0b5c` | Verified on `origin/main` |
+| 45 | Save Progress | Node syntax + diff check and localStorage best-score persistence passed | Pending | Pending |

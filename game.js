@@ -52,6 +52,7 @@ const game = {
   distance: 0,
   segment: 1,
   score: 0,
+  bestScore: 0,
   raceTime: 0,
   energy: 0,
   pickupReward: 0,
@@ -97,6 +98,25 @@ const game = {
     invulnerability: 0
   }
 };
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("energyCircuitProgress") || "{}");
+    game.bestScore = Number(saved.bestScore) || 0;
+  } catch {
+    game.bestScore = 0;
+  }
+}
+
+function saveProgress() {
+  game.bestScore = Math.max(game.bestScore, Math.floor(game.score));
+  localStorage.setItem("energyCircuitProgress", JSON.stringify({
+    bestScore: game.bestScore,
+    levelUnlocked: game.level
+  }));
+}
+
+loadProgress();
 
 const pressedKeys = new Set();
 const controlKeys = new Set([
@@ -234,6 +254,7 @@ function update(deltaTime) {
     if (game.distance >= LEVEL_ONE_DISTANCE) game.state = "level1-complete";
   } else if (game.targetsValidated && game.distance >= LEVEL_TWO_DISTANCE) {
     game.state = "game-complete";
+    saveProgress();
   }
   updatePickups(deltaTime);
   updateObstacles(deltaTime);
@@ -803,6 +824,7 @@ function drawMainMenu() {
   context.fillStyle = "#a9c5d7";
   context.font = "600 14px Segoe UI, sans-serif";
   context.fillText("Collect energy  ·  Use boost  ·  Clear both levels", canvas.width / 2, canvas.height / 2 + 52);
+  context.fillText(`BEST  ${game.bestScore.toString().padStart(6, "0")}`, canvas.width / 2, canvas.height / 2 + 78);
 }
 
 function drawPausedOverlay() {
