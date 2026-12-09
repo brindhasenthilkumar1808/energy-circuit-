@@ -123,6 +123,7 @@ function update(deltaTime) {
   updateTargets(deltaTime);
   updateHazards(deltaTime);
   resolveObstacleCollisions();
+  resolveHazardCollisions();
 
   if (!game.tutorialComplete) {
     if (game.tutorialStep === 0 && Math.abs(game.player.x - 480) > 120) game.tutorialStep = 1;
@@ -187,6 +188,7 @@ function updateHazards(deltaTime) {
     if (hazard.y > canvas.height + 40) {
       hazard.y = -120 - Math.random() * 360;
       hazard.phase = Math.random() * Math.PI * 2;
+      hazard.collided = false;
     }
   }
 }
@@ -198,13 +200,30 @@ function resolveObstacleCollisions() {
     const obstacleBounds = { x: obstacle.x - 28, y: obstacle.y - 25, width: 56, height: 50 };
     if (!obstacle.collided && rectanglesOverlap(playerBounds, obstacleBounds)) {
       obstacle.collided = true;
-      game.crashes += 1;
-      game.energy = Math.max(0, game.energy - 20);
-      game.speed = Math.max(70, game.speed - 120);
-      game.player.invulnerability = 1;
+      applyImpact(20, 120);
       break;
     }
   }
+}
+
+function resolveHazardCollisions() {
+  if (game.level !== 2 || game.player.invulnerability > 0) return;
+  const playerBounds = getPlayerBounds();
+  for (const hazard of game.hazards) {
+    const hazardBounds = { x: hazard.x - 24, y: hazard.y - 24, width: 48, height: 48 };
+    if (!hazard.collided && rectanglesOverlap(playerBounds, hazardBounds)) {
+      hazard.collided = true;
+      applyImpact(30, 150);
+      break;
+    }
+  }
+}
+
+function applyImpact(energyLoss, speedLoss) {
+  game.crashes += 1;
+  game.energy = Math.max(0, game.energy - energyLoss);
+  game.speed = Math.max(70, game.speed - speedLoss);
+  game.player.invulnerability = 1.1;
 }
 
 function getPlayerBounds() {

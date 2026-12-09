@@ -27,4 +27,5 @@
 | 23 | Level 2 Track | Node syntax + diff check and Level 2 lane/speed render passed | `03c934a` | Verified on `origin/main` |
 | 24 | Dual Targets | Node syntax + diff check and both target-render pixel tests passed | `ef562e9` | Verified on `origin/main` |
 | 25 | Target Validation | Node syntax + diff check and both one-time target validation tests passed | `ec5b96d` | Verified on `origin/main` |
-| 26 | Dynamic Hazards | Node syntax + diff check and browser hazard-motion test passed | Pending | Pending |
+| 26 | Dynamic Hazards | Node syntax + diff check and browser hazard-motion test passed | `59d8521` | Verified on `origin/main` |
+| 27 | Advanced Collision | Node syntax + diff check and one-time dynamic hazard penalty passed | Pending | Pending |
