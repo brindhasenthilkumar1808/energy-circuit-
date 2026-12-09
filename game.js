@@ -61,6 +61,11 @@ const game = {
   boostCooldown: 0,
   crashes: 0,
   particles: [],
+  stars: Array.from({ length: 42 }, (_, index) => ({
+    x: 20 + (index * 83) % 920,
+    y: (index * 137) % 600,
+    alpha: 0.25 + (index % 5) * 0.12
+  })),
   tutorialStep: 0,
   tutorialComplete: false,
   pickups: [
@@ -210,6 +215,10 @@ function update(deltaTime) {
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
   game.player.invulnerability = Math.max(0, game.player.invulnerability - deltaTime);
   updateParticles(deltaTime);
+  for (const star of game.stars) {
+    star.y += game.speed * deltaTime * 0.12;
+    if (star.y > 600) star.y = -5;
+  }
   game.pickupFlash = Math.max(0, game.pickupFlash - deltaTime);
   game.distance += game.speed * deltaTime;
   game.score += game.speed * deltaTime * 0.1;
@@ -390,6 +399,10 @@ function rectanglesOverlap(first, second) {
 function render() {
   context.fillStyle = "#09131f";
   context.fillRect(0, 0, canvas.width, canvas.height);
+  for (const star of game.stars) {
+    context.fillStyle = `rgba(170, 208, 220, ${star.alpha})`;
+    context.fillRect(star.x, star.y, 2, 2);
+  }
 
   const roadLeft = game.level === 2 ? 270 : 240;
   const roadWidth = game.level === 2 ? 420 : 480;
