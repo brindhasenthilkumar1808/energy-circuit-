@@ -15,6 +15,8 @@ const game = {
   distance: 0,
   segment: 1,
   energy: 0,
+  pickupReward: 0,
+  pickupFlash: 0,
   boosting: false,
   boostWasActive: false,
   boostCooldown: 0,
@@ -113,6 +115,7 @@ function update(deltaTime) {
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
   game.player.invulnerability = Math.max(0, game.player.invulnerability - deltaTime);
+  game.pickupFlash = Math.max(0, game.pickupFlash - deltaTime);
   game.distance += game.speed * deltaTime;
   if (game.level === 1) {
     if (game.distance >= LEVEL_ONE_SPLIT) game.segment = 2;
@@ -146,7 +149,9 @@ function updatePickups(deltaTime) {
       height: pickupSize
     };
     if (pickup.active && rectanglesOverlap(getPlayerBounds(), pickupBounds)) {
-      game.energy = Math.min(100, game.energy + 25);
+      game.pickupReward = game.level === 2 ? 40 : 25;
+      game.energy = Math.min(100, game.energy + game.pickupReward);
+      game.pickupFlash = 0.9;
       pickup.active = false;
     }
 
@@ -287,6 +292,7 @@ function render() {
   drawTargets();
   drawFinishLine();
   drawPlayer();
+  drawPickupReward();
   if (game.state === "ready") drawReadyOverlay();
   if (game.state === "level2-ready") drawLevelTwoReadyOverlay();
   if (game.state === "level1-complete") drawLevelCompleteOverlay();
@@ -294,6 +300,14 @@ function render() {
   drawLevelProgress();
   drawTargetProgress();
   drawEnergyHUD();
+}
+
+function drawPickupReward() {
+  if (game.pickupFlash <= 0) return;
+  context.textAlign = "center";
+  context.fillStyle = "#f4b34e";
+  context.font = "800 14px Segoe UI, sans-serif";
+  context.fillText(`RISK BONUS  +${game.pickupReward} ENERGY`, game.player.x, game.player.y - 54);
 }
 
 function drawTargetProgress() {
