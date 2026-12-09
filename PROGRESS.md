@@ -19,4 +19,5 @@
 | 15 | Acceleration Boost | Node syntax + diff check and energy-drain acceleration test passed | `4b2f84f` | Verified on `origin/main` |
 | 16 | Boost Cooldown | Node syntax + diff check and cooldown boost-block test passed | `ddeef8c` | Verified on `origin/main` |
 | 17 | Boost Visual Effects | Node syntax + diff check and orange boost-flame pixel test passed | `0ee483c` | Verified on `origin/main` |
-| 18 | Static Obstacles | Node syntax + diff check and browser obstacle-pixel test passed | Pending | Pending |
+| 18 | Static Obstacles | Node syntax + diff check and browser obstacle-pixel test passed | `46c8237` | Verified on `origin/main` |
+| 19 | Collision Penalties | Node syntax + diff check and one-time collision penalty test passed | Pending | Pending |

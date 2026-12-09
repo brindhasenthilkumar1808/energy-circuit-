@@ -13,6 +13,7 @@ const game = {
   boosting: false,
   boostWasActive: false,
   boostCooldown: 0,
+  crashes: 0,
   pickups: [
     { x: 180, y: 330, active: true },
     { x: 780, y: 120, active: true },
@@ -23,7 +24,14 @@ const game = {
     { x: 570, y: -350 },
     { x: 380, y: -800 }
   ],
-  player: { x: 480, y: 465, steering: 0, lateralSpeed: 0, wheelRotation: 0 }
+  player: {
+    x: 480,
+    y: 465,
+    steering: 0,
+    lateralSpeed: 0,
+    wheelRotation: 0,
+    invulnerability: 0
+  }
 };
 
 const pressedKeys = new Set();
@@ -78,8 +86,10 @@ function update(deltaTime) {
   if (game.boosting) game.energy = Math.max(0, game.energy - 35 * deltaTime);
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
+  game.player.invulnerability = Math.max(0, game.player.invulnerability - deltaTime);
   updatePickups(deltaTime);
   updateObstacles(deltaTime);
+  resolveObstacleCollisions();
 }
 
 function updatePickups(deltaTime) {
@@ -104,6 +114,23 @@ function updateObstacles(deltaTime) {
     obstacle.y += game.speed * deltaTime;
     if (obstacle.y > canvas.height + 40) {
       obstacle.y = -100 - Math.random() * 260;
+      obstacle.collided = false;
+    }
+  }
+}
+
+function resolveObstacleCollisions() {
+  if (game.player.invulnerability > 0) return;
+  const playerBounds = getPlayerBounds();
+  for (const obstacle of game.obstacles) {
+    const obstacleBounds = { x: obstacle.x - 28, y: obstacle.y - 25, width: 56, height: 50 };
+    if (!obstacle.collided && rectanglesOverlap(playerBounds, obstacleBounds)) {
+      obstacle.collided = true;
+      game.crashes += 1;
+      game.energy = Math.max(0, game.energy - 20);
+      game.speed = Math.max(70, game.speed - 120);
+      game.player.invulnerability = 1;
+      break;
     }
   }
 }
