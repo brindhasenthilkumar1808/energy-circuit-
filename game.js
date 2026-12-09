@@ -35,6 +35,8 @@ const game = {
     { x: 180, y: 300, label: "A", active: true },
     { x: 780, y: 80, label: "B", active: true }
   ],
+  targetsCollected: 0,
+  targetsValidated: false,
   player: {
     x: 480,
     y: 465,
@@ -158,7 +160,14 @@ function updateTargets(deltaTime) {
   if (game.level !== 2) return;
   for (const target of game.targets) {
     target.y += game.speed * deltaTime;
-    if (target.y > canvas.height + 35) {
+    const targetBounds = { x: target.x - 22, y: target.y - 22, width: 44, height: 44 };
+    if (target.active && rectanglesOverlap(getPlayerBounds(), targetBounds)) {
+      target.active = false;
+      game.targetsCollected += 1;
+      game.targetsValidated = game.targetsCollected === game.targets.length;
+    }
+
+    if (target.active && target.y > canvas.height + 35) {
       target.y = -100 - Math.random() * 260;
       target.active = true;
     }
@@ -240,7 +249,24 @@ function render() {
   if (game.state === "level1-complete") drawLevelCompleteOverlay();
   if (!game.tutorialComplete && game.state === "racing") drawTutorialHint();
   drawLevelProgress();
+  drawTargetProgress();
   drawEnergyHUD();
+}
+
+function drawTargetProgress() {
+  if (game.level !== 2) return;
+  context.textAlign = "right";
+  context.fillStyle = "#eaf5ff";
+  context.font = "700 14px Segoe UI, sans-serif";
+  context.fillText(`DUAL TARGETS  ${game.targetsCollected} / 2`, canvas.width - 26, 34);
+  context.fillStyle = "#263747";
+  context.fillRect(canvas.width - 232, 46, 206, 8);
+  context.fillStyle = "#b68cff";
+  context.fillRect(canvas.width - 232, 46, 206 * game.targetsCollected / 2, 8);
+  context.fillStyle = "#a9c5d7";
+  context.font = "600 12px Segoe UI, sans-serif";
+  const status = game.targetsValidated ? "BOTH TARGETS LOCKED" : "TAG BOTH SIDE TARGETS";
+  context.fillText(status, canvas.width - 26, 72);
 }
 
 function drawLevelProgress() {
