@@ -6,6 +6,7 @@ const LEVEL_ONE_DISTANCE = 1200;
 const LEVEL_ONE_SPLIT = LEVEL_ONE_DISTANCE / 2;
 const LEVEL_TWO_DISTANCE = 1800;
 let audioContext = null;
+let musicInterval = null;
 
 function initAudio() {
   if (!audioContext) {
@@ -13,6 +14,18 @@ function initAudio() {
     if (AudioContextClass) audioContext = new AudioContextClass();
   }
   if (audioContext && audioContext.state === "suspended") audioContext.resume();
+  if (!musicInterval) startMusic();
+}
+
+function startMusic() {
+  const notes = [110, 138.59, 164.81, 138.59];
+  let noteIndex = 0;
+  musicInterval = window.setInterval(() => {
+    if (game.state === "racing" && audioContext) {
+      playTone(notes[noteIndex % notes.length], 0.22, "triangle", 0.018);
+      noteIndex += 1;
+    }
+  }, 700);
 }
 
 function playTone(frequency, duration, type = "square", volume = 0.04) {
