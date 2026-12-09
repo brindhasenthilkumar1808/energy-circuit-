@@ -15,4 +15,5 @@
 | 11 | Energy Pickup System | Node syntax + diff check and browser pickup rendering passed | `79285cd` | Verified on `origin/main` |
 | 12 | Risky Side Lanes | Node syntax + diff check and browser lane-entry check passed | `ffded54` | Verified on `origin/main` |
 | 13 | Energy Collection | Node syntax + diff check and 25-energy pickup test passed | `fda75dd` | Verified on `origin/main` |
-| 14 | Energy HUD | Node syntax + diff check and 25% HUD fill pixel test passed | Pending | Pending |
+| 14 | Energy HUD | Node syntax + diff check and 25% HUD fill pixel test passed | `397d8b3` | Verified on `origin/main` |
+| 15 | Acceleration Boost | Node syntax + diff check and energy-drain acceleration test passed | Pending | Pending |

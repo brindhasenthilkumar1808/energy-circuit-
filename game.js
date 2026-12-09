@@ -10,6 +10,7 @@ const game = {
   trackOffset: 0,
   speed: 180,
   energy: 0,
+  boosting: false,
   pickups: [
     { x: 180, y: 330, active: true },
     { x: 780, y: 120, active: true },
@@ -20,7 +21,7 @@ const game = {
 
 const pressedKeys = new Set();
 const controlKeys = new Set([
-  "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "d", "w", "s", "A", "D", "W", "S"
+  "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "a", "d", "w", "s", "A", "D", "W", "S"
 ]);
 
 window.addEventListener("keydown", (event) => {
@@ -45,6 +46,7 @@ function update(deltaTime) {
   const right = pressedKeys.has("ArrowRight") || pressedKeys.has("d") || pressedKeys.has("D");
   const throttle = pressedKeys.has("ArrowUp") || pressedKeys.has("w") || pressedKeys.has("W");
   const brake = pressedKeys.has("ArrowDown") || pressedKeys.has("s") || pressedKeys.has("S");
+  game.boosting = pressedKeys.has(" ") && game.energy > 0;
   game.player.steering = Number(right) - Number(left);
   game.player.lateralSpeed += game.player.steering * 1000 * deltaTime;
   if (game.player.steering === 0) game.player.lateralSpeed *= Math.exp(-5 * deltaTime);
@@ -60,8 +62,9 @@ function update(deltaTime) {
     game.player.lateralSpeed = 0;
   }
 
-  const longitudinalAcceleration = throttle ? 145 : brake ? -260 : -48;
+  const longitudinalAcceleration = (throttle ? 145 : brake ? -260 : -48) + (game.boosting ? 290 : 0);
   game.speed = Math.max(0, Math.min(420, game.speed + longitudinalAcceleration * deltaTime));
+  if (game.boosting) game.energy = Math.max(0, game.energy - 35 * deltaTime);
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
   updatePickups(deltaTime);
