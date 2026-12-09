@@ -9,7 +9,7 @@ const LEVEL_TWO_DISTANCE = 1800;
 const game = {
   lastFrame: 0,
   elapsed: 0,
-  state: "ready",
+  state: "menu",
   level: 1,
   trackOffset: 0,
   speed: 180,
@@ -69,7 +69,9 @@ window.addEventListener("keydown", (event) => {
     else if (game.state === "paused") game.state = "racing";
   }
   if (event.key === "r" || event.key === "R") resetRace();
-  if ((event.key === "Enter" || event.key === " ") && game.state === "ready") {
+  if (event.key === "Enter" && game.state === "menu") {
+    game.state = "ready";
+  } else if ((event.key === "Enter" || event.key === " ") && game.state === "ready") {
     game.state = "racing";
   } else if (event.key === "Enter" && game.state === "level1-complete") {
     game.level = 2;
@@ -338,6 +340,7 @@ function render() {
   drawFinishLine();
   drawPlayer();
   drawPickupReward();
+  if (game.state === "menu") drawMainMenu();
   if (game.state === "ready") drawReadyOverlay();
   if (game.state === "paused") drawPausedOverlay();
   if (game.state === "level2-ready") drawLevelTwoReadyOverlay();
@@ -650,6 +653,24 @@ function drawReadyOverlay() {
   context.font = "600 20px Segoe UI, sans-serif";
   context.fillText("← / → steer  ·  ↑ accelerate  ·  SPACE boost", canvas.width / 2, canvas.height / 2 + 18);
   context.fillText("Press ENTER to start", canvas.width / 2, canvas.height / 2 + 52);
+}
+
+function drawMainMenu() {
+  context.fillStyle = "rgba(4, 12, 22, 0.88)";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.textAlign = "center";
+  context.fillStyle = "#54f5d2";
+  context.font = "800 52px Segoe UI, sans-serif";
+  context.fillText("ENERGY CIRCUIT", canvas.width / 2, canvas.height / 2 - 70);
+  context.fillStyle = "#f4b34e";
+  context.font = "800 20px Segoe UI, sans-serif";
+  context.fillText("G0068", canvas.width / 2, canvas.height / 2 - 36);
+  context.fillStyle = "#eaf5ff";
+  context.font = "600 18px Segoe UI, sans-serif";
+  context.fillText("ENTER  START RACE", canvas.width / 2, canvas.height / 2 + 20);
+  context.fillStyle = "#a9c5d7";
+  context.font = "600 14px Segoe UI, sans-serif";
+  context.fillText("Collect energy  ·  Use boost  ·  Clear both levels", canvas.width / 2, canvas.height / 2 + 52);
 }
 
 function drawPausedOverlay() {
