@@ -64,6 +64,11 @@ const controlKeys = new Set([
 window.addEventListener("keydown", (event) => {
   if (controlKeys.has(event.key)) event.preventDefault();
   pressedKeys.add(event.key);
+  if (event.key === "p" || event.key === "P" || event.key === "Escape") {
+    if (game.state === "racing") game.state = "paused";
+    else if (game.state === "paused") game.state = "racing";
+  }
+  if (event.key === "r" || event.key === "R") resetRace();
   if ((event.key === "Enter" || event.key === " ") && game.state === "ready") {
     game.state = "racing";
   } else if (event.key === "Enter" && game.state === "level1-complete") {
@@ -84,6 +89,23 @@ window.addEventListener("keyup", (event) => {
 });
 
 window.addEventListener("blur", () => pressedKeys.clear());
+
+function resetRace() {
+  game.level = 1;
+  game.state = "ready";
+  game.distance = 0;
+  game.segment = 1;
+  game.speed = 180;
+  game.raceTime = 0;
+  game.score = 0;
+  game.energy = 0;
+  game.crashes = 0;
+  game.targetsCollected = 0;
+  game.targetsValidated = false;
+  game.player.x = 480;
+  game.player.lateralSpeed = 0;
+  pressedKeys.clear();
+}
 
 function update(deltaTime) {
   if (game.state !== "racing") return;
@@ -305,6 +327,7 @@ function render() {
   drawPlayer();
   drawPickupReward();
   if (game.state === "ready") drawReadyOverlay();
+  if (game.state === "paused") drawPausedOverlay();
   if (game.state === "level2-ready") drawLevelTwoReadyOverlay();
   if (game.state === "level1-complete") drawLevelCompleteOverlay();
   if (game.state === "game-complete") drawGameCompleteOverlay();
@@ -615,6 +638,18 @@ function drawReadyOverlay() {
   context.font = "600 20px Segoe UI, sans-serif";
   context.fillText("← / → steer  ·  ↑ accelerate  ·  SPACE boost", canvas.width / 2, canvas.height / 2 + 18);
   context.fillText("Press ENTER to start", canvas.width / 2, canvas.height / 2 + 52);
+}
+
+function drawPausedOverlay() {
+  context.fillStyle = "rgba(4, 12, 22, 0.82)";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.textAlign = "center";
+  context.fillStyle = "#54f5d2";
+  context.font = "800 46px Segoe UI, sans-serif";
+  context.fillText("PAUSED", canvas.width / 2, canvas.height / 2 - 10);
+  context.fillStyle = "#eaf5ff";
+  context.font = "600 18px Segoe UI, sans-serif";
+  context.fillText("Press P or ESC to resume  ·  R to restart", canvas.width / 2, canvas.height / 2 + 30);
 }
 
 function drawPlayer() {

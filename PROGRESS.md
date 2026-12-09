@@ -34,4 +34,5 @@
 | 30 | Complete Level 2 | Node syntax + diff check and two-condition finish-gate test passed | `1bbd116` | Verified on `origin/main` |
 | 31 | Score System | Node syntax + diff check and pickup/target score award tests passed | `9e2db15` | Verified on `origin/main` |
 | 32 | Timer System | Node syntax + diff check and timer start-state test passed | `6e1bb5e` | Verified on `origin/main` |
-| 33 | Speed HUD | Node syntax + diff check and speed conversion test passed | Pending | Pending |
+| 33 | Speed HUD | Node syntax + diff check and speed conversion test passed | `42ffa17` | Verified on `origin/main` |
+| 34 | Pause and Resume | Pending | Pending | Pending |
