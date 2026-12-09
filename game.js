@@ -126,6 +126,35 @@ function render() {
   drawPickups();
   drawPlayer();
   if (game.state === "ready") drawReadyOverlay();
+  drawEnergyHUD();
+}
+
+function drawEnergyHUD() {
+  const x = 26;
+  const y = 24;
+  const width = 206;
+  context.fillStyle = "rgba(4, 12, 22, 0.78)";
+  context.fillRect(x - 10, y - 10, width + 20, 52);
+  context.textAlign = "left";
+  context.fillStyle = "#eaf5ff";
+  context.font = "700 14px Segoe UI, sans-serif";
+  context.fillText("ENERGY", x, y + 3);
+
+  context.fillStyle = "#263747";
+  context.fillRect(x, y + 12, width, 14);
+  const fillWidth = width * game.energy / 100;
+  if (fillWidth > 0) {
+    context.fillStyle = "#54f5d2";
+    context.shadowColor = "#54f5d2";
+    context.shadowBlur = 10;
+    context.fillRect(x, y + 12, fillWidth, 14);
+    context.shadowBlur = 0;
+  }
+
+  context.textAlign = "right";
+  context.fillStyle = "#a9c5d7";
+  context.font = "600 12px Segoe UI, sans-serif";
+  context.fillText(`${game.energy}%`, x + width, y + 3);
 }
 
 function drawRiskLanes() {

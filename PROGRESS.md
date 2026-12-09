@@ -14,4 +14,5 @@
 | 10 | Game State Management | Node syntax + diff check and ready-to-race transition passed | `dd0f61e` | Verified on `origin/main` |
 | 11 | Energy Pickup System | Node syntax + diff check and browser pickup rendering passed | `79285cd` | Verified on `origin/main` |
 | 12 | Risky Side Lanes | Node syntax + diff check and browser lane-entry check passed | `ffded54` | Verified on `origin/main` |
-| 13 | Energy Collection | Node syntax + diff check and 25-energy pickup test passed | Pending | Pending |
+| 13 | Energy Collection | Node syntax + diff check and 25-energy pickup test passed | `fda75dd` | Verified on `origin/main` |
+| 14 | Energy HUD | Node syntax + diff check and 25% HUD fill pixel test passed | Pending | Pending |
