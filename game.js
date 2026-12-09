@@ -9,10 +9,11 @@ const game = {
   state: "ready",
   trackOffset: 0,
   speed: 180,
+  energy: 0,
   pickups: [
-    { x: 180, y: -70, active: true },
-    { x: 780, y: 170, active: true },
-    { x: 180, y: 410, active: true }
+    { x: 180, y: 330, active: true },
+    { x: 780, y: 120, active: true },
+    { x: 180, y: -150, active: true }
   ],
   player: { x: 480, y: 465, steering: 0, lateralSpeed: 0, wheelRotation: 0 }
 };
@@ -69,9 +70,16 @@ function update(deltaTime) {
 function updatePickups(deltaTime) {
   for (const pickup of game.pickups) {
     pickup.y += game.speed * deltaTime;
+    const pickupBounds = { x: pickup.x - 12, y: pickup.y - 12, width: 24, height: 24 };
+    if (pickup.active && rectanglesOverlap(getPlayerBounds(), pickupBounds)) {
+      game.energy = Math.min(100, game.energy + 25);
+      pickup.active = false;
+    }
+
     if (pickup.y > canvas.height + 30) {
       pickup.y = -60 - Math.random() * 180;
       pickup.x = Math.random() < 0.5 ? 180 : 780;
+      pickup.active = true;
     }
   }
 }
@@ -139,6 +147,7 @@ function drawRiskLanes() {
 
 function drawPickups() {
   for (const pickup of game.pickups) {
+    if (!pickup.active) continue;
     context.save();
     context.translate(pickup.x, pickup.y);
     context.shadowColor = "#54f5d2";
