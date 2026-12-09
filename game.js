@@ -2,6 +2,8 @@
 
 const canvas = document.querySelector("#game");
 const context = canvas.getContext("2d");
+const LEVEL_ONE_DISTANCE = 1200;
+const LEVEL_ONE_SPLIT = LEVEL_ONE_DISTANCE / 2;
 
 const game = {
   lastFrame: 0,
@@ -9,6 +11,8 @@ const game = {
   state: "ready",
   trackOffset: 0,
   speed: 180,
+  distance: 0,
+  segment: 1,
   energy: 0,
   boosting: false,
   boostWasActive: false,
@@ -87,6 +91,9 @@ function update(deltaTime) {
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
   game.player.invulnerability = Math.max(0, game.player.invulnerability - deltaTime);
+  game.distance += game.speed * deltaTime;
+  if (game.distance >= LEVEL_ONE_SPLIT) game.segment = 2;
+  if (game.distance >= LEVEL_ONE_DISTANCE) game.state = "level1-complete";
   updatePickups(deltaTime);
   updateObstacles(deltaTime);
   resolveObstacleCollisions();
@@ -176,9 +183,50 @@ function render() {
   drawRiskLanes();
   drawPickups();
   drawObstacles();
+  drawFinishLine();
   drawPlayer();
   if (game.state === "ready") drawReadyOverlay();
+  if (game.state === "level1-complete") drawLevelCompleteOverlay();
+  drawLevelProgress();
   drawEnergyHUD();
+}
+
+function drawLevelProgress() {
+  const remaining = Math.max(0, LEVEL_ONE_DISTANCE - game.distance);
+  context.textAlign = "right";
+  context.fillStyle = "#eaf5ff";
+  context.font = "700 14px Segoe UI, sans-serif";
+  context.fillText(`LEVEL 1  /  STEP ${game.segment} OF 2`, canvas.width - 26, 34);
+  context.fillStyle = "#263747";
+  context.fillRect(canvas.width - 232, 46, 206, 8);
+  context.fillStyle = "#f4b34e";
+  context.fillRect(canvas.width - 232, 46, 206 * Math.min(1, game.distance / LEVEL_ONE_DISTANCE), 8);
+  context.fillStyle = "#a9c5d7";
+  context.font = "600 12px Segoe UI, sans-serif";
+  context.fillText(`${Math.ceil(remaining)}m TO FINISH`, canvas.width - 26, 72);
+}
+
+function drawFinishLine() {
+  const remaining = LEVEL_ONE_DISTANCE - game.distance;
+  if (remaining < 600 && remaining > 0) {
+    const y = game.player.y - remaining;
+    for (let x = 0; x < canvas.width; x += 32) {
+      context.fillStyle = (x / 32) % 2 === 0 ? "#f5f8ff" : "#101a2b";
+      context.fillRect(x, y, 32, 12);
+    }
+  }
+}
+
+function drawLevelCompleteOverlay() {
+  context.fillStyle = "rgba(4, 12, 22, 0.82)";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.textAlign = "center";
+  context.fillStyle = "#54f5d2";
+  context.font = "800 46px Segoe UI, sans-serif";
+  context.fillText("LEVEL 1 CLEAR", canvas.width / 2, canvas.height / 2 - 14);
+  context.fillStyle = "#eaf5ff";
+  context.font = "600 20px Segoe UI, sans-serif";
+  context.fillText("Two-step circuit complete", canvas.width / 2, canvas.height / 2 + 28);
 }
 
 function drawObstacles() {
