@@ -31,6 +31,10 @@ const game = {
     { x: 570, y: -350 },
     { x: 380, y: -800 }
   ],
+  targets: [
+    { x: 180, y: 300, label: "A", active: true },
+    { x: 780, y: 80, label: "B", active: true }
+  ],
   player: {
     x: 480,
     y: 465,
@@ -110,6 +114,7 @@ function update(deltaTime) {
   }
   updatePickups(deltaTime);
   updateObstacles(deltaTime);
+  updateTargets(deltaTime);
   resolveObstacleCollisions();
 
   if (!game.tutorialComplete) {
@@ -145,6 +150,17 @@ function updateObstacles(deltaTime) {
     if (obstacle.y > canvas.height + 40) {
       obstacle.y = -100 - Math.random() * 260;
       obstacle.collided = false;
+    }
+  }
+}
+
+function updateTargets(deltaTime) {
+  if (game.level !== 2) return;
+  for (const target of game.targets) {
+    target.y += game.speed * deltaTime;
+    if (target.y > canvas.height + 35) {
+      target.y = -100 - Math.random() * 260;
+      target.active = true;
     }
   }
 }
@@ -216,6 +232,7 @@ function render() {
   drawRiskLanes();
   drawPickups();
   drawObstacles();
+  drawTargets();
   drawFinishLine();
   drawPlayer();
   if (game.state === "ready") drawReadyOverlay();
@@ -307,6 +324,34 @@ function drawTutorialHint() {
   context.fillStyle = "#f4b34e";
   context.font = "700 15px Segoe UI, sans-serif";
   context.fillText(steps[game.tutorialStep], canvas.width / 2, canvas.height - 43);
+}
+
+function drawTargets() {
+  if (game.level !== 2) return;
+  for (const target of game.targets) {
+    if (!target.active) continue;
+    context.save();
+    context.translate(target.x, target.y);
+    context.strokeStyle = target.label === "A" ? "#ff8c63" : "#b68cff";
+    context.lineWidth = 4;
+    context.shadowColor = context.strokeStyle;
+    context.shadowBlur = 16;
+    context.beginPath();
+    context.arc(0, 0, 21, 0, Math.PI * 2);
+    context.stroke();
+    context.fillStyle = "#101a2b";
+    context.beginPath();
+    context.arc(0, 0, 14, 0, Math.PI * 2);
+    context.fill();
+    context.shadowBlur = 0;
+    context.fillStyle = "#f4f6ff";
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.font = "800 16px Segoe UI, sans-serif";
+    context.fillText(target.label, 0, 1);
+    context.restore();
+  }
+  context.textBaseline = "alphabetic";
 }
 
 function drawEnergyHUD() {
