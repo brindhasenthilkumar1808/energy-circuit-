@@ -11,6 +11,8 @@ const game = {
   speed: 180,
   energy: 0,
   boosting: false,
+  boostWasActive: false,
+  boostCooldown: 0,
   pickups: [
     { x: 180, y: 330, active: true },
     { x: 780, y: 120, active: true },
@@ -46,7 +48,11 @@ function update(deltaTime) {
   const right = pressedKeys.has("ArrowRight") || pressedKeys.has("d") || pressedKeys.has("D");
   const throttle = pressedKeys.has("ArrowUp") || pressedKeys.has("w") || pressedKeys.has("W");
   const brake = pressedKeys.has("ArrowDown") || pressedKeys.has("s") || pressedKeys.has("S");
-  game.boosting = pressedKeys.has(" ") && game.energy > 0;
+  game.boostCooldown = Math.max(0, game.boostCooldown - deltaTime);
+  const boostRequested = pressedKeys.has(" ");
+  game.boosting = boostRequested && game.energy > 0 && game.boostCooldown === 0;
+  if (game.boostWasActive && !game.boosting) game.boostCooldown = 1.4;
+  game.boostWasActive = game.boosting;
   game.player.steering = Number(right) - Number(left);
   game.player.lateralSpeed += game.player.steering * 1000 * deltaTime;
   if (game.player.steering === 0) game.player.lateralSpeed *= Math.exp(-5 * deltaTime);
@@ -137,7 +143,7 @@ function drawEnergyHUD() {
   const y = 24;
   const width = 206;
   context.fillStyle = "rgba(4, 12, 22, 0.78)";
-  context.fillRect(x - 10, y - 10, width + 20, 52);
+  context.fillRect(x - 10, y - 10, width + 20, 72);
   context.textAlign = "left";
   context.fillStyle = "#eaf5ff";
   context.font = "700 14px Segoe UI, sans-serif";
@@ -158,6 +164,13 @@ function drawEnergyHUD() {
   context.fillStyle = "#a9c5d7";
   context.font = "600 12px Segoe UI, sans-serif";
   context.fillText(`${game.energy}%`, x + width, y + 3);
+
+  context.textAlign = "left";
+  context.fillStyle = game.boostCooldown > 0 ? "#f4b34e" : "#54f5d2";
+  const boostStatus = game.boostCooldown > 0
+    ? `BOOST COOLDOWN ${game.boostCooldown.toFixed(1)}s`
+    : "BOOST READY  [SPACE]";
+  context.fillText(boostStatus, x, y + 48);
 }
 
 function drawRiskLanes() {
