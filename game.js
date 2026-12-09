@@ -9,6 +9,7 @@ const game = {
   lastFrame: 0,
   elapsed: 0,
   state: "ready",
+  level: 1,
   trackOffset: 0,
   speed: 180,
   distance: 0,
@@ -49,6 +50,14 @@ window.addEventListener("keydown", (event) => {
   if (controlKeys.has(event.key)) event.preventDefault();
   pressedKeys.add(event.key);
   if ((event.key === "Enter" || event.key === " ") && game.state === "ready") {
+    game.state = "racing";
+  } else if (event.key === "Enter" && game.state === "level1-complete") {
+    game.level = 2;
+    game.state = "level2-ready";
+    game.distance = 0;
+    game.segment = 1;
+    game.speed = 180;
+  } else if (event.key === "Enter" && game.state === "level2-ready") {
     game.state = "racing";
   }
 });
@@ -94,8 +103,10 @@ function update(deltaTime) {
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
   game.player.invulnerability = Math.max(0, game.player.invulnerability - deltaTime);
   game.distance += game.speed * deltaTime;
-  if (game.distance >= LEVEL_ONE_SPLIT) game.segment = 2;
-  if (game.distance >= LEVEL_ONE_DISTANCE) game.state = "level1-complete";
+  if (game.level === 1) {
+    if (game.distance >= LEVEL_ONE_SPLIT) game.segment = 2;
+    if (game.distance >= LEVEL_ONE_DISTANCE) game.state = "level1-complete";
+  }
   updatePickups(deltaTime);
   updateObstacles(deltaTime);
   resolveObstacleCollisions();
@@ -197,6 +208,7 @@ function render() {
   drawFinishLine();
   drawPlayer();
   if (game.state === "ready") drawReadyOverlay();
+  if (game.state === "level2-ready") drawLevelTwoReadyOverlay();
   if (game.state === "level1-complete") drawLevelCompleteOverlay();
   if (!game.tutorialComplete && game.state === "racing") drawTutorialHint();
   drawLevelProgress();
@@ -204,6 +216,7 @@ function render() {
 }
 
 function drawLevelProgress() {
+  if (game.level !== 1) return;
   const remaining = Math.max(0, LEVEL_ONE_DISTANCE - game.distance);
   context.textAlign = "right";
   context.fillStyle = "#eaf5ff";
@@ -238,7 +251,19 @@ function drawLevelCompleteOverlay() {
   context.fillText("LEVEL 1 CLEAR", canvas.width / 2, canvas.height / 2 - 14);
   context.fillStyle = "#eaf5ff";
   context.font = "600 20px Segoe UI, sans-serif";
-  context.fillText("Two-step circuit complete", canvas.width / 2, canvas.height / 2 + 28);
+  context.fillText("Two-step circuit complete  ·  Press ENTER for Level 2", canvas.width / 2, canvas.height / 2 + 28);
+}
+
+function drawLevelTwoReadyOverlay() {
+  context.fillStyle = "rgba(4, 12, 22, 0.84)";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.textAlign = "center";
+  context.fillStyle = "#f4b34e";
+  context.font = "800 42px Segoe UI, sans-serif";
+  context.fillText("LEVEL 2 UNLOCKED", canvas.width / 2, canvas.height / 2 - 18);
+  context.fillStyle = "#eaf5ff";
+  context.font = "600 20px Segoe UI, sans-serif";
+  context.fillText("Press ENTER to race", canvas.width / 2, canvas.height / 2 + 24);
 }
 
 function drawObstacles() {
