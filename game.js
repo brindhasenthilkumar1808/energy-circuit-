@@ -40,7 +40,13 @@ function update(deltaTime) {
   game.player.lateralSpeed += game.player.steering * 1000 * deltaTime;
   if (game.player.steering === 0) game.player.lateralSpeed *= Math.exp(-5 * deltaTime);
   game.player.x += game.player.lateralSpeed * deltaTime;
-  if (game.player.x < 270 || game.player.x > 690) {
+
+  const playerBounds = getPlayerBounds();
+  const trackWalls = [
+    { x: 240, y: 0, width: 30, height: canvas.height },
+    { x: 690, y: 0, width: 30, height: canvas.height }
+  ];
+  if (trackWalls.some((wall) => rectanglesOverlap(playerBounds, wall))) {
     game.player.x = Math.max(270, Math.min(690, game.player.x));
     game.player.lateralSpeed = 0;
   }
@@ -49,6 +55,17 @@ function update(deltaTime) {
   game.speed = Math.max(0, Math.min(420, game.speed + longitudinalAcceleration * deltaTime));
   game.trackOffset = (game.trackOffset + game.speed * deltaTime) % 64;
   game.player.wheelRotation = (game.player.wheelRotation + game.speed * deltaTime * 0.045) % (Math.PI * 2);
+}
+
+function getPlayerBounds() {
+  return { x: game.player.x - 20, y: game.player.y - 34, width: 40, height: 68 };
+}
+
+function rectanglesOverlap(first, second) {
+  return first.x < second.x + second.width &&
+    first.x + first.width > second.x &&
+    first.y < second.y + second.height &&
+    first.y + first.height > second.y;
 }
 
 function render() {
