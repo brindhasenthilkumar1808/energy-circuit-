@@ -226,12 +226,16 @@ function drawPlayer() {
   context.save();
   context.translate(x, y);
 
+  if (game.boosting) drawBoostEffect();
+
   drawWheel(-21, -19);
   drawWheel(21, -19);
   drawWheel(-21, 19);
   drawWheel(21, 19);
 
-  context.fillStyle = "#42f0cf";
+  context.fillStyle = game.boosting ? "#ffe083" : "#42f0cf";
+  context.shadowColor = game.boosting ? "#ff9d42" : "transparent";
+  context.shadowBlur = game.boosting ? 18 : 0;
   context.beginPath();
   context.moveTo(-17, -34);
   context.lineTo(17, -34);
@@ -243,6 +247,7 @@ function drawPlayer() {
   context.lineTo(-23, -18);
   context.closePath();
   context.fill();
+  context.shadowBlur = 0;
 
   context.fillStyle = "#164c5d";
   context.beginPath();
@@ -257,6 +262,29 @@ function drawPlayer() {
   context.fillRect(-15, 23, 7, 4);
   context.fillRect(8, 23, 7, 4);
   context.restore();
+}
+
+function drawBoostEffect() {
+  const flicker = 0.75 + Math.sin(game.elapsed * 42) * 0.25;
+  context.globalAlpha = flicker;
+  context.fillStyle = "#ff7438";
+  context.beginPath();
+  context.moveTo(-14, 30);
+  context.lineTo(-8, 30);
+  context.lineTo(-11, 55 + Math.sin(game.elapsed * 52) * 5);
+  context.closePath();
+  context.fill();
+  context.beginPath();
+  context.moveTo(8, 30);
+  context.lineTo(14, 30);
+  context.lineTo(11, 55 + Math.sin(game.elapsed * 47 + 1) * 5);
+  context.closePath();
+  context.fill();
+
+  context.fillStyle = "#fff0a5";
+  context.fillRect(-12, 31, 3, 10);
+  context.fillRect(9, 31, 3, 10);
+  context.globalAlpha = 1;
 }
 
 function drawWheel(x, y) {
