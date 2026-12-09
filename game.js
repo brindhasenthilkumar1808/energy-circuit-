@@ -10,9 +10,9 @@ const game = {
   trackOffset: 0,
   speed: 180,
   pickups: [
-    { x: 360, y: -70, active: true },
-    { x: 600, y: 170, active: true },
-    { x: 360, y: 410, active: true }
+    { x: 180, y: -70, active: true },
+    { x: 780, y: 170, active: true },
+    { x: 180, y: 410, active: true }
   ],
   player: { x: 480, y: 465, steering: 0, lateralSpeed: 0, wheelRotation: 0 }
 };
@@ -51,11 +51,11 @@ function update(deltaTime) {
 
   const playerBounds = getPlayerBounds();
   const trackWalls = [
-    { x: 240, y: 0, width: 30, height: canvas.height },
-    { x: 690, y: 0, width: 30, height: canvas.height }
+    { x: 80, y: 0, width: 45, height: canvas.height },
+    { x: 835, y: 0, width: 45, height: canvas.height }
   ];
   if (trackWalls.some((wall) => rectanglesOverlap(playerBounds, wall))) {
-    game.player.x = Math.max(270, Math.min(690, game.player.x));
+    game.player.x = Math.max(145, Math.min(815, game.player.x));
     game.player.lateralSpeed = 0;
   }
 
@@ -71,7 +71,7 @@ function updatePickups(deltaTime) {
     pickup.y += game.speed * deltaTime;
     if (pickup.y > canvas.height + 30) {
       pickup.y = -60 - Math.random() * 180;
-      pickup.x = Math.random() < 0.5 ? 360 : 600;
+      pickup.x = Math.random() < 0.5 ? 180 : 780;
     }
   }
 }
@@ -114,9 +114,27 @@ function render() {
   context.fillRect(0, 0, roadLeft - 4, canvas.height);
   context.fillRect(roadLeft + roadWidth + 4, 0, canvas.width, canvas.height);
 
+  drawRiskLanes();
   drawPickups();
   drawPlayer();
   if (game.state === "ready") drawReadyOverlay();
+}
+
+function drawRiskLanes() {
+  context.fillStyle = "#354332";
+  context.fillRect(130, 0, 100, canvas.height);
+  context.fillRect(730, 0, 100, canvas.height);
+  context.strokeStyle = "rgba(244, 179, 78, 0.65)";
+  context.lineWidth = 2;
+  context.setLineDash([12, 16]);
+  context.lineDashOffset = -game.trackOffset;
+  context.beginPath();
+  context.moveTo(140, 0);
+  context.lineTo(140, canvas.height);
+  context.moveTo(820, 0);
+  context.lineTo(820, canvas.height);
+  context.stroke();
+  context.setLineDash([]);
 }
 
 function drawPickups() {
